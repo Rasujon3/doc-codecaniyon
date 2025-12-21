@@ -1,0 +1,245 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.26;
+
+import "@openzeppelin/contracts/security/ReentrancyGuard.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts/security/Pausable.sol";
+import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
+
+contract PresaleERC is IERC20, Pausable, Ownable, ReentrancyGuard {
+
+    // ------------------ ERC20 Storage ------------------
+    mapping(address => uint256) private balances;
+    mapping(address => mapping(address => uint256)) private allowances;
+
+    string public name;
+    string public symbol;
+    uint8 public constant decimals = 18;
+
+    uint256 private totalSupply_;
+
+    // ------------------ Presale Storage ------------------
+    IERC20 public usdtToken;
+    uint256 public presaleStartTime;
+    uint256 public presaleEndTime;
+    uint256 public presaleRateMATIC;
+    uint256 public presaleRateUSDT;
+    uint256 public presaleHardCap;
+    uint256 public presaleTotalSold;
+    bool public presaleEnded;
+
+    // ------------------ Events ------------------
+    event Burn(uint256 amount);
+    event Purchased(address indexed buyer, uint256 amountPaid, uint256 tokensReceived);
+    event WithdrawUnsoldTokens(uint256 amount);
+    event SetPresaleRateInMATIC(uint256 rate);
+    event SetPresaleRateInUSDT(uint256 rate);
+
+    // ------------------ Constructor ------------------
+    constructor(
+        address _usdtToken,
+        string memory _name,
+        string memory _symbol,
+        uint256 _totalSupply
+    ) Ownable(msg.sender) {
+        require(_usdtToken != address(0), "Invalid USDT");
+        require(bytes(_name).length > 0, "Invalid name");
+        require(bytes(_symbol).length > 0, "Invalid symbol");
+        require(_totalSupply > 0, "Invalid total supply");
+
+        usdtToken = IERC20(_usdtToken);
+        name = _name;
+        symbol = _symbol;
+        totalSupply_ = _totalSupply * 1e18; // 18 decimals
+        balances[address(this)] = totalSupply_;
+
+        emit Transfer(address(0), address(this), totalSupply_);
+    }
+
+    // ------------------ ERC20 Functions ------------------
+    function totalSupply() external view override returns (uint256) {
+        return totalSupply_;
+    }
+
+    function balanceOf(address account) external view override returns (uint256) {
+        return balances[account];
+    }
+
+    function allowance(address owner_, address spender) external view override returns (uint256) {
+        return allowances[owner_][spender];
+    }
+
+    function approve(address spender, uint256 amount) external override returns (bool) {
+        require(spender != address(0), "Zero address");
+        allowances[msg.sender][spender] = amount;
+        emit Approval(msg.sender, spender, amount);
+        return true;
+    }
+
+    function transfer(address to, uint256 amount)
+        external
+        override
+        whenNotPaused
+        nonReentrant
+        returns (bool)
+    {
+        require(to != address(0), "Zero address");
+        require(balances[msg.sender] >= amount, "Insufficient balance");
+
+        balances[msg.sender] -= amount;
+        balances[to] += amount;
+
+        emit Transfer(msg.sender, to, amount);
+        return true;
+    }
+
+    function transferFrom(address from, address to, uint256 amount)
+        external
+        override
+        whenNotPaused
+        nonReentrant
+        returns (bool)
+    {
+        require(from != address(0) && to != address(0), "Zero address");
+        require(balances[from] >= amount, "Insufficient balance");
+        require(allowances[from][msg.sender] >= amount, "Allowance exceeded");
+
+        allowances[from][msg.sender] -= amount;
+        balances[from] -= amount;
+        balances[to] += amount;
+
+        emit Transfer(from, to, amount);
+        return true;
+    }
+
+    // ------------------ Owner Controls ------------------
+    function pause() external onlyOwner { _pause(); }
+    function unpause() external onlyOwner { _unpause(); }
+
+    // ------------------ Burn ------------------
+    function burn(uint256 amount) external returns (bool) {
+        require(balances[msg.sender] >= amount, "Not enough tokens");
+
+        balances[msg.sender] -= amount;
+        totalSupply_ -= amount;
+
+        emit Burn(amount);
+        emit Transfer(msg.sender, address(0), amount);
+        return true;
+    }
+
+    // ------------------ Presale ------------------
+    modifier presaleActive() {
+        require(block.timestamp >= presaleStartTime, "Not started");
+        require(block.timestamp <= presaleEndTime, "Ended");
+        require(!presaleEnded, "Manually ended");
+        _;
+    }
+
+    function setupPresale(
+        uint256 _start,
+        uint256 _end,
+        uint256 _rateMATIC,
+        uint256 _rateUSDT,
+        uint256 _hardCap
+    ) external onlyOwner {
+        require(_start < _end, "Invalid time");
+        require(_rateMATIC > 0 && _rateUSDT > 0, "Invalid rate");
+
+        presaleStartTime = _start;
+        presaleEndTime = _end;
+        presaleRateMATIC = _rateMATIC;
+        presaleRateUSDT = _rateUSDT;
+        presaleHardCap = _hardCap;
+        presaleEnded = false;
+    }
+
+    function setPresaleRateInMATIC(uint256 rate) external onlyOwner {
+        require(rate > 0, "Invalid rate");
+        presaleRateMATIC = rate;
+        emit SetPresaleRateInMATIC(rate);
+    }
+
+    function setPresaleRateInUSDT(uint256 rate) external onlyOwner {
+        require(rate > 0, "Invalid rate");
+        presaleRateUSDT = rate;
+        emit SetPresaleRateInUSDT(rate);
+    }
+
+    // ------------------ Buy with MATIC ------------------
+    function buyPresaleTokensInMATIC()
+        external
+        payable
+        presaleActive
+        nonReentrant
+    {
+        require(msg.value > 0, "Send MATIC");
+
+        uint256 tokens = (msg.value * presaleRateMATIC) / 1 ether;
+
+        require(tokens > 0, "Too small");
+        require(presaleTotalSold + tokens <= presaleHardCap, "Hardcap reached");
+        require(balances[address(this)] >= tokens, "Not enough tokens");
+
+        presaleTotalSold += tokens;
+        balances[address(this)] -= tokens;
+        balances[msg.sender] += tokens;
+
+        emit Transfer(address(this), msg.sender, tokens);
+        emit Purchased(msg.sender, msg.value, tokens);
+    }
+
+    // ------------------ Buy with USDT ------------------
+    function buyPresaleTokensInUSDT(uint256 amountUSDT)
+        external
+        presaleActive
+        nonReentrant
+    {
+        require(amountUSDT > 0, "Send USDT");
+
+        uint256 tokens = (amountUSDT * 1e18) / presaleRateUSDT;
+
+        require(tokens > 0, "Too small");
+        require(presaleTotalSold + tokens <= presaleHardCap, "Hardcap reached");
+        require(balances[address(this)] >= tokens, "Not enough tokens");
+
+        usdtToken.transferFrom(msg.sender, address(this), amountUSDT);
+
+        presaleTotalSold += tokens;
+        balances[address(this)] -= tokens;
+        balances[msg.sender] += tokens;
+
+        emit Transfer(address(this), msg.sender, tokens);
+        emit Purchased(msg.sender, amountUSDT, tokens);
+    }
+
+    function endPresale() external onlyOwner {
+        presaleEnded = true;
+    }
+
+    // ------------------ Withdrawals ------------------
+    function withdrawMATIC() external onlyOwner {
+        uint256 bal = address(this).balance;
+        require(bal > 0, "No MATIC");
+
+        (bool success, ) = payable(owner()).call{value: bal}("");
+        require(success, "MATIC transfer failed");
+    }
+
+    function withdrawUSDT() external onlyOwner {
+        uint256 bal = usdtToken.balanceOf(address(this));
+        require(bal > 0, "No USDT");
+        usdtToken.transfer(owner(), bal);
+    }
+
+    function withdrawUnsoldPresaleTokens() external onlyOwner {
+        uint256 unsold = balances[address(this)];
+        require(unsold > 0, "No tokens");
+
+        balances[address(this)] = 0;
+        balances[owner()] += unsold;
+
+        emit Transfer(address(this), owner(), unsold);
+        emit WithdrawUnsoldTokens(unsold);
+    }
+}
