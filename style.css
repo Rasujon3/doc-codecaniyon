@@ -1,0 +1,135 @@
+body {
+    margin: 0;
+    margin-top: 60px;
+}
+
+#navbar-container,
+#sidebar-container {
+    background-color: #ecfdfa;
+}
+
+.sidebar-wrapper {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    bottom: 0;
+    width: 300px;
+    overflow-y: auto;
+    z-index: 2;
+}
+
+.sidebar-wrapper .list-group {
+    position: relative;
+    z-index: 3;
+}
+
+.sidebar-wrapper .list-group .list-group-item {
+    background-color: transparent;
+}
+
+#sidebar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 300px;
+    z-index: -1;
+}
+
+#content {
+    padding: 20px 50px 20px 400px;
+    /* background-color: #f4f8fc; */
+}
+
+#content img {
+    padding-bottom: 50px;
+}
+
+section h2,
+section hr {
+    margin-left: -20px;
+}
+
+
+#navbar-container {
+    position: absolute;
+    height: 60px;
+    width: 100%;
+    z-index: -1;
+    /* Set a higher z-index to position the navbar above the particles */
+}
+
+#navbar-container .container {
+    z-index: 1;
+}
+
+.sidebar-wrapper ul {
+    list-style-type: none;
+}
+
+.menu,
+.sub-menu {
+    margin-right: 10px;
+}
+
+.menu a,
+.sub-menu a {
+    padding: 10px;
+    display: block;
+    text-decoration: none;
+    color: #000000;
+    transition: color 0.3s;
+}
+
+.has-sub {
+    position: relative;
+}
+
+.has-sub>a {
+    display: block;
+    width: 100%;
+    position: relative;
+}
+
+.has-sub>a::after {
+    content: '\f107';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 800;
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    transition: transform 0.3s;
+}
+
+.has-sub.collapsed>a::after {
+    transform: translateY(-50%) rotate(0deg);
+}
+
+.menu a:hover {
+    border-radius: 10px;
+    background-color: #b3faed;
+}
+.active{
+    background-color: #b3faed;
+
+}
+.menu i {
+    margin-right: 15px;
+}
+
+.sub-menu i {
+    margin-right: 15px;
+}
+
+.sub-menu {
+    text-decoration: none;
+}
+
+.sidebar-title {
+    margin: 15px 0;
+}
+
+.sidebar-title hr {
+    width: 80%;
+}

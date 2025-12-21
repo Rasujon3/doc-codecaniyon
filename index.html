@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>GoCurier Documentation</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div id="navbar-container"></div>
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="images/goCourier.png" alt="Left Logo" height="30" >
+            </a>
+            <a class="navbar-brand" href="#">
+                <img src="images/companylogo.png" alt="Right Logo" height="30">
+            </a>
+        </div>
+        <div id="particles-container"></div> <!-- Move the particles container inside the navbar -->
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="d-flex">
+        <div class="sidebar-wrapper">
+            <div id="sidebar-container"></div> <!-- Create a separate container for particles -->
+            <ul>
+                <li class="menu">
+                    <a href="#introduction"><i class="fas fa-info-circle me-2"></i>Introduction</a>
+                </li>
+                <div class="sidebar-title">
+                    <h4>Admin Setup</h4>
+                    <hr>
+                </div>
+                <li class="menu">
+                    <a href="#instalation"><i class="fas fa-download me-2"></i>Installation</a>
+                </li>
+                <li class="menu">
+                    <a href="#liveServer"><i class="fas fa-play-circle me-2"></i>How to run the project on <br>live
+                        server</a>
+                </li>
+                <li class="menu has-sub">
+                    <a data-bs-toggle="collapse" href="#admin" role="button" aria-expanded="false"
+                        aria-controls="admin">
+                        <i class="fas fa-tachometer-alt"></i>Admin Dashboard
+                    </a>
+                    <ul class="collapse multi-collapse" id="admin">
+                        <li class="sub-menu">
+                            <a href="#dashboard"><i class="fas fa-chart-bar me-2"></i>Dashboard</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#slider"><i class="fas fa-sliders-h me-2"></i>Slider Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#general"><i class="fas fa-cogs me-2"></i>General Info</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#vendor"><i class="fas fa-users me-2"></i>Vendor Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#promo"><i class="fas fa-percent me-2"></i>Promo Code Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#vehicle"><i class="fas fa-car me-2"></i>Vehicle Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#report"><i class="fas fa-clipboard-list me-2"></i>Report Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#settings"><i class="fas fa-cog me-2"></i>Settings Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#zone"><i class="fas fa-map-marker-alt me-2"></i>Set Zone Section</a>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu has-sub">
+                    <a data-bs-toggle="collapse" href="#vendor" role="button" aria-expanded="false"
+                        aria-controls="vendor">
+                        <i class="fas fa-tachometer-alt"></i>Vendor Dashboard
+                    </a>
+                    <ul class="collapse multi-collapse" id="vendor">
+                        <li class="sub-menu">
+                            <a href="#vendor_dashboard"><i class="fas fa-chart-bar me-2"></i>Dashboard</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#vendor_report"><i class="fas fa-clipboard-list me-2"></i>Report Section</a>
+                        </li>
+                        <li class="sub-menu">
+                            <a href="#vendor_settings"><i class="fas fa-cogs me-2"></i>Settings Section</a>
+                        </li>
+                    </ul>
+                </li>
+                <div class="sidebar-title">
+                    <h4>Android Application Setup</h4>
+                    <hr>
+                </div>
+                <li class="menu has-sub">
+                    <a data-bs-toggle="collapse" href="#userapp" role="button" aria-expanded="false"
+                        aria-controls="userapp">
+                        <i class="fas fa-tachometer-alt"></i>User App Configuration
+                    </a>
+                    <ul class="collapse multi-collapse" id="userapp">
+                        <li class="menu">
+                            <a href="#appInfo"><i class="fas fa-info-circle me-2"></i>Basic App Information</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#appPackage"><i class="fas fa-cogs me-2"></i>App Packages / Directories & File
+                                Uses</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#prerequisites"><i class="fas fa-tasks me-2"></i>What are the prerequisites?</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#runApp"><i class="fas fa-play-circle me-2"></i>How to run Android Application in
+                                Android Studio?</a>
+                        </li>
+
+                        <li class="menu has-sub">
+                            <a data-bs-toggle="collapse" href="#configure" role="button" aria-expanded="false"
+                                aria-controls="configureApp">
+                                <i class="fas fa-cogs"></i>How to Configure the App for your setup?
+                            </a>
+                            <ul class="collapse multi-collapse" id="configure">
+                                <li class="sub-menu">
+                                    <a href="#project_structure"><i class="fas fa-chart-bar me-2"></i>Project
+                                        Structure</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#map"><i class="fas fa-map-marker-alt me-2"></i>Map Section</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#firebase"><i class="fas fa-fire me-2"></i>Firebase Section</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#json"><i class="fas fa-file-code me-2"></i>How to set the JSON file in
+                                        your app?</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li class="menu has-sub">
+                    <a data-bs-toggle="collapse" href="#driverapp" role="button" aria-expanded="false"
+                        aria-controls="driverapp">
+                        <i class="fas fa-tachometer-alt"></i>Driver App Configuration
+                    </a>
+                    <ul class="collapse multi-collapse" id="driverapp">
+                        <li class="menu">
+                            <a href="#driverappInfo"><i class="fas fa-info-circle me-2"></i>Basic App Information</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#driverappPackage"><i class="fas fa-cogs me-2"></i>App Packages / Directories &
+                                File Uses</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#driverprerequisites"><i class="fas fa-tasks me-2"></i>What are the
+                                prerequisites?</a>
+                        </li>
+                        <li class="menu">
+                            <a href="#driverrunApp"><i class="fas fa-play-circle me-2"></i>How to run Android
+                                Application in Android Studio?</a>
+                        </li>
+                        <li class="menu has-sub">
+                            <a data-bs-toggle="collapse" href="#driverconfigure" role="button" aria-expanded="false"
+                                aria-controls="configureApp">
+                                <i class="fas fa-cogs"></i>How to Configure the App for your setup?
+                            </a>
+                            <ul class="collapse multi-collapse" id="driverconfigure">
+                                <li class="sub-menu">
+                                    <a href="#driverproject_structure"><i class="fas fa-chart-bar me-2"></i>Project
+                                        Structure</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#drivermap"><i class="fas fa-map-marker-alt me-2"></i>Map Section</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#driverfirebase"><i class="fas fa-fire me-2"></i>Firebase Section</a>
+                                </li>
+                                <li class="sub-menu">
+                                    <a href="#driverjson"><i class="fas fa-file-code me-2"></i>How to set the JSON file
+                                        in your app?</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div id="content">
+            <section id="introduction">
+                <h2>Introduction</h2>
+                <hr>
+
+                <p>This document will show you the full steps to installation process of the GoCourier.</p>
+                <p>By: Artificial Soft</p>
+                <p>Email: support@artificialsoft.com</p>
+            </section>
+            <section style="background-color: rgb(223, 223, 243);margin-left:-20px;padding:10px">
+                <h1>Admin Setup</h1>
+            </section>
+            <hr>
+            <section id="instalation">
+                <h2>Installation</h2>
+                <hr>
+                <h3>Server Requirements</h3>
+                <p>Before you install make sure your server meets the following requirements:</p>
+                <ul>
+                    <li>Minimum version of PHP 8.1.0</li>
+                    <li>MySQL 5.6+ or MariaDB 10.0+</li>
+                    <li>Intl PHP Extension</li>
+                    <li>Intl Curl PHP Extension</li>
+                    <li>PDO PHP Extension</li>
+                    <li>Mbstring PHP Extension</li>
+                    <li>XML PHP Extension</li>
+                    <li>JSON PHP Extension</li>
+                </ul>
+            </section>
+            <section id="liveServer">
+                <h2>How to run the project on live server</h2>
+                <hr>
+                <p><strong>STEP 1: </strong>Download the project zip file from the CodeCanyon. Extract the downloaded
+                    zip file.</p>
+                <p><strong>STEP 2: </strong>Upload that zip file to your server public_html directory.</p>
+                <img src="images/liveserver1.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 3: </strong>Extract the zip file to your domain directory.</p>
+                <img src="images/liveserver2.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 4: </strong>After extracting, Create a new database from your MySQL database</p>
+                <img src="images/liveserver3.png" alt="" class="img-fluid" width="80%">
+
+                <p><strong>STEP 5: </strong>Create a Database User to the Database.</p>
+                <img src="images/liveserver4.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 6: </strong>After successfully creating database, just hit the <a
+                        href="http://yourdomain.com/" target="__blank"> URL </a>in the browser and follow the
+                    instruction process.
+                <ul>
+                    <li>To setup database into your project fill up the information form.</li>
+                </ul>
+                </p>
+                <img src="images/liveserver5.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 7: </strong>Here is an example:</p>
+                <img src="images/liveserver6.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 8: </strong>Registration as admin, After the registration you can login with this
+                    credential as admin.</p>
+                <img src="images/liveserver7.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 9: </strong>Now you can login with your admin credential</p>
+                <img src="images/loginform.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section>
+                <h1>Admin Dashboard Overview</h1>
+                <hr>
+            </section>
+            <section id="dashboard">
+                <h2>Dashboard</h2>
+                <hr>
+                <p><strong># </strong>Here is the dashboard overview at a glance</p>
+                <img src="images/dashboard.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="slider">
+                <h2>Slider Section</h2>
+                <hr>
+                <p><strong># </strong>Here is the slider section</p>
+                <img src="images/slider_screen.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To add a slider you have to click add new button, After clicking the add new
+                    button you will see
+                    the form</p>
+                <img src="images/slideradd.png" alt="" class="img-fluid" width="80%">
+            </section>
+            
+            <section id="vendor">
+                <h2>Vendor Section</h2>
+                <hr>
+                <h3>Here is an overview of vendor section.</h3>
+                <img src="images/vendor_section.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To add a new vendor you have to click on Add New button</p>
+                <img src="images/vendor_add.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the form of adding a new vendor</p>
+                <img src="images/add_vendor.png" alt="" class="img-fluid" width="80%">
+                <p>
+                <strong> Note: Vendor’s default password will be 12345. A vendor can login with his/her
+                    Email and the password. Vendor can also change his/her password.
+                </strong>
+               </p>
+                <p><strong># </strong>Here is the edit form of vendor</p>
+                <img src="images/vendor_edit_form.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="promo">
+                <h2>Promo Code Section</h2>
+                <hr>
+                <h3>Here is an overview of promo code section.</h3>
+                <p><strong># </strong>To add a new promo code you have to click on Add Promocode menu or Add New button
+                </p>
+                <p><strong># </strong>To update any promo code you have to click on edit button</p>
+                <p><strong># </strong>To delete any promo code you have to click on delete button</p>
+                <img src="images/all_promocode.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the add form of promo code</p>
+                <img src="images/add_promocode.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the edit form of promo code</p>
+                <img src="images/edit_promocode.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="vehicle">
+                <h2>Vehicle Section</h2>
+                <hr>
+                <h3>Here is an overview of vehicle section.</h3>
+                <p><strong># </strong>To add a new vehicle you have to click on Add Vehicle menu or Add New button</p>
+                <p><strong># </strong>To update any vehicle you have to click on edit button</p>
+                <p><strong># </strong>To delete any vehicle you have to click on delete button</p>
+                <img src="images/add_vehicle_type.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the add form of vehicle</p>
+                <img src="images/add_vehicle_type.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the edit form of vehicle</p>
+                <img src="images/update_vehicle_type.png" alt="" class="img-fluid" width="80%">
+                <p></p>
+                <p><strong># </strong>To add a new brand you have to click on Add Brand menu or Add New button</p>
+                <p><strong># </strong>To update any brand you have to click on edit button</p>
+                <p><strong># </strong>To delete any brand you have to click on delete button</p>
+                <img src="images/all_brands.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the add form of brand</p>
+                <img src="images/add_brand.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the edit form of brand</p>
+                <img src="images/edit_brand.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="report">
+                <h2>Report Section</h2>
+                <hr>
+                <h3>You can filter your orders in the report section</h3>
+                <p><strong># </strong>To filter your daily sales report click on daily report</p>
+                <img src="images/daily_report.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To filter your sales report by monthly and yearly</p>
+                <img src="images/monthly_yearly_report.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To filter your daily sales report by custom system</p>
+                <img src="images/custom_report.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="settings">
+                <h2>Settings Section</h2>
+                <hr>
+                <h3>In settings option you will get some options such as City settings, Price Settings, Payment
+                    Settings, Change Password, Account Settings</h3>
+                <p><strong># </strong>To set your city you need to city settings options, after clicking the city
+                    setting option you will see the add city form.</p>
+                <img src="images/city_settings.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To set your city you need to city settings options, after clicking the city
+                    setting option you will see the add city form.</p>
+                <img src="images/price_settings.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To set your <strong>Stripe</strong> payment gateway please follow these steps</p>
+                <p><strong>STEP 1:</strong></p>
+                <img src="images/stripe_page_1.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 2:</strong></p>
+                <img src="images/stripr_page_2.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To set your <strong>Razor</strong> payment gateway please follow these steps</p>
+                <p><strong>STEP 1:</strong></p>
+                <img src="images/razorpay_page_1.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 2:</strong></p>
+                <img src="images/razorpay_page_2.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To change your password go to the change password option and fill the form with
+                    expected values.</p>
+                <img src="images/change_password.png" alt="" class="img-fluid" width="80%">
+
+                <p><strong># </strong>To set your mail you need to go settings section. There you will get the mail
+                    settings option</p>
+                <img src="images/mail_settings.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To set your firebase server api key you have to go setting section there you will
+                    get firebase setting option</p>
+                <img src="images/firebase_settings.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="zone">
+                <h2>Set Zone Section</h2>
+                <hr>
+                <h3>To Set Division, District & Thana you need to go set zone section</h3>
+                <img src="images/setzone.jpg" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the division lists view</p>
+                <img src="images/c_divisions.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To add a new division you have to click on add new button then you will see the
+                    division add form</p>
+                <img src="images/add_division.png" alt="" class="img-fluid" width="80%">
+  
+                <img src="images/edit_division_form.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To add a new district you have to click on add new button then you will see the
+                    district add form</p>
+                <img src="images/add_district.png" alt="" class="img-fluid" width="80%">
+                <img src="images/add_district_form.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>here the district's edit form</p>
+                <img src="images/edit_district_form.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>Here is the thana list view</p>
+                <img src="images/all_thana.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>31. To add a new thana you have to click on add new button then you will see the
+                    thana add form</p>
+                <img src="images/add_thana.png" alt="" class="img-fluid" width="80%">
+                <img src="images/add_thana_form.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>here the thana’s edit form</p>
+                <img src="images/edit_thana_form.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section>
+                <h1>Vendor Dashboard Overview</h1>
+                <hr>
+            </section>
+            <section id="vendor_dashboard">
+                <h2>Dashboard</h2>
+                <hr>
+                <p><strong># </strong>Here is the vendor dashboard overview at a glance</p>
+                <img src="images/vendor_dashboard_overview.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="vendor_report">
+                <h2>Report Section</h2>
+                <hr>
+                <p><strong># </strong>Here is the Report section overview</p>
+                <p><strong># </strong>To see the vendor repost click o the reports menu and select the type of reports
+                </p>
+                <img src="images/reports_vendor.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To set a area vendor click the marked red button on the vendor list, After
+                    clicking the add new
+                    button you will see
+                    the set vendor form</p>
+                <img src="images/set_vendor.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="vendor_settings">
+                <h2>Settings Section</h2>
+                <hr>
+                <p><strong># </strong>To change password click on the change password menu.</p>
+                <img src="images/password_change_vendor.png" alt="" class="img-fluid" width="80%">
+                <p><strong># </strong>To change you account details click on the account settings menu and you will see
+                    the account settings form.there you can update your account data</p>
+                <img src="images/vendor_account_settings.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section style="background-color: rgb(223, 223, 243);margin-left:-20px;padding:10px">
+                <h1>Android Application Setup</h1>
+            </section>
+            <hr>
+            <section>
+                <h2>User Application Configuration Details</h2>
+                <hr>
+            </section>
+            <section id="appInfo">
+                <h2>Basic App Information</h2>
+                <hr>
+                <p><strong>Android Studio Version </strong>- Android Studio Electric Eel | 2022.1.1 Patch 1</p>
+                <p><strong>Gradle Version </strong>- 7.5</p>
+                <p><strong>Gradel Plugin version </strong>- 7.4.1</p>
+                <p><strong>Java Version </strong>- 11</p>
+                <p><strong>Install Android Studio </strong>- Choose guide according to your operating system.</p>
+                <p><strong>Windows/ macOS/ Linux : </strong><a
+                        href="https://developer.android.com/studio">https://developer.android.com/studio</a></p>
+                <p><strong>Set up an editor : </strong><a
+                        href="https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway2">https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway2</a>
+                </p>
+                <p><strong>Selected IDE-</strong>(Android Studio). Then follow the guide below.</p>
+            </section>
+            <section id="appPackage">
+                <h2>App Packages / Directories & File Uses</h2>
+                <hr>
+                <ul>
+                    <li>java
+                        <ul>
+                            <li>com.asoft.gocourier_user
+                                <ul>
+                                    <li>callback: Contains all callback classes.</li>
+                                    <li>common: Contains all common classes, which are used in this app as a whole.</li>
+                                    <li>services
+                                        <ul>
+                                            <li>data: Contains all Model classes.</li>
+                                            <li>network: Contains Api Service (contains Api end URL) classes and</li>
+                                            <li>Retrofit Client (call remote server (retrofit)) Classes.</li>
+                                            <li>repository: Contains all repository classes.</li>
+                                        </ul>
+                                    </li>
+                                    <li>view
+                                        <ul>
+                                            <li>adapter: Contains all recycler view and spinner adapter classes.</li>
+                                            <li>ui:<ul>
+                                                    <li>activity: Contains all activity classes.</li>
+                                                    <li>fragment: Contains all fragment classes.</li>
+                                                </ul>
+                                            </li>
+                                            <li>viewmodel: Contains all viewmodel classes.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>res
+                        <ul>
+                            <li> anim: Contains all animation resource file(xml).
+                            </li>
+                            <li> animator: Contains all animation resource file(xml).
+                            </li>
+                            <li> font: Contains custom fonts.
+                            </li>
+                            <li> layout: Contains all layout resource file(xml).
+                            </li>
+                            <li>menu: Contains bottom navigation.xml menu resource file(xml) and nav-igation drawer.xml
+                                menu resource file(xml).</li>
+                            <li> Navigation: navigation_graph.xml resource file(xml).
+                            </li>
+                            <li> raw: Contains mp3 and loti animation file
+                            </li>
+                            <li> values: Contains colors.xml resource file(xml), custom_theme.xml re-source file(xml),
+                                string.xml resource file(xml) and style.xml resource file(xml).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            <section id="prerequisites">
+                <h2>What are the prerequisites?</h2>
+                <hr>
+                <p><strong>Android Studio:</strong>- Any Version</p>
+                <p><strong>Gradle Version must be</strong>- 7.5</p>
+                <p><strong>Gradel Plugin version must be</strong>- 7.4.1</p>
+                <p><strong>Java Version must be</strong>- 11</p>
+                <p><strong>Minimum SDK must be</strong>- 24</p>
+            </section>
+            <section id="runApp">
+                <h2>How to run Android Application in Android Studio?</h2>
+                <hr>
+                <ul>
+                    <li>Install Android Studio from <a
+                            href="https://developer.android.com/studio">https://developer.android.com/studio</a> </li>
+                    <li>Extract the scource_code.zip. You will find this inside the main zip.</li>
+                    <li>Open the project in your android studio.</li>
+                    <li>Then in your android studio terminal run</li>
+                </ul>
+            </section>
+            <section id="project_structure">
+                <h2>How to Configure the App for your setup?</h2>
+                <hr>
+                <h3>Project Structure:</h3>
+                <p><strong># </strong>We made this documentation as simple as possible for better understanding. It
+                    contains few java and xml file
+                    to customize. If you are new in Android Studio follow the instruction
+                    below to open project:</p>
+                <p><strong>STEP 1:</strong>Click [Open] then Select <strong>GoCourierUser</strong> and open the project.
+                </p>
+                <img src="images/projectstr1.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 2:</strong>Change the application ID and package name of your own domain name (any
+                    unique name or your brand name) from
+                    build.gradle (Module:app)</p>
+                <img src="images/projectstr2.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 3:</strong>Change App Name: go to res -> value ->string.xml then change app name as you
+                    want.</p>
+                <img src="images/projectstr3.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 4:</strong>Change App Costume theme: res -> value -> custom_theme.xml then change app
+                    theme as you want</p>
+                <img src="images/projectstr4.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 5:</strong>Change Style: res -> value -> style.xml file then you can change your Button
+                    style, Text view style, layout style and card style as you want.</p>
+                <img src="images/projectstr5.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 6:</strong>Change Base URL: java -> com.asoft.gocourier_user ->common -> Constant you
+                    can change your BASE_URL.
+                </p>
+                <img src="images/projectstr6.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 7:</strong>Change App Color: res -> value -> colors.xml file then you can change your
+                    app_colors as you want.</p>
+                <img src="images/projectstr7.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="map">
+                <h2>Map Section:</h2>
+                <hr>
+                <p><strong># </strong>First go to google cloud console link below
+                    Link: <a
+                        href="https://console.cloud.google.com/welcome?pli=1&project=music-player-ea1db">https://console.cloud.google.com/welcome?pli=1&project=music-player-ea1db</a>
+                    Then create map Api key for google map and enable Map SDK for Android,
+                    Direction Api, Place Api, Cloud Messaging.</p>
+                <p><strong>STEP 1:</strong>Create Map Api Key</p>
+                <img src="images/map1.png" alt="" class="img-fluid" width="80%">
+                <p class="text-danger"><strong>******</strong>Change Google map api key from here<strong>******</strong>
+                </p>
+                <img src="images/changemap.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 2:</strong>Enable map SDK for android</p>
+                <img src="images/map2.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 3:</strong>Enable direction Api</p>
+                <img src="images/map3.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 4:</strong>Enable Place Api</p>
+                <img src="images/map4.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 5:</strong>Enable Cloud Messaging</p>
+                <img src="images/map5.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="firebase">
+                <h2>Firebase Section:</h2>
+                <hr>
+                <h3>Create a firebase project:</h3>
+                <p><strong># </strong>The first step is to create a project in the Google environment.
+                    Note: You need to have been logged in with a Google account which can use the Firebase con-sole in
+                    order to
+                    walk through this tutorial.</p>
+                <p>You create a project with the Firebase console.</p>
+                <p>Follow the steps below to create new project.</p>
+                <ul>
+                    <li>Open the Firebase console.</li>
+                    <li>Click "Add Project" and follow the steps upto creation of project.</li>
+                </ul>
+                <p><strong>STEP 1:</strong>Create Map Api Key</p>
+                <img src="images/map1.png" alt="" class="img-fluid" width="80%">
+                <p class="text-danger"><strong>******</strong>Change Google map api key from here<strong>******</strong>
+                </p>
+                <img src="images/firebase1.png" alt="" class="img-fluid" width="80%">
+                <img src="images/firebase2.png" alt="" class="img-fluid" width="80%">
+                <img src="images/firebase3.png" alt="" class="img-fluid" width="80%">
+                <img src="images/firebase4.png" alt="" class="img-fluid" width="80%">
+                <img src="images/firebase5.png" alt="" class="img-fluid" width="80%">
+                <p>• After creation of project your screen looks like below.</p>
+                <img src="images/firebase6.png" alt="" class="img-fluid" width="80%">
+                <img src="images/firebase7.png" alt="" class="img-fluid" width="80%">
+
+            </section>
+            <section id="json">
+                <h2>How to set the json file in your app?</h2>
+                <hr>
+                <h3><strong>**** </strong>To paste the json file follow the images below<strong>**** </strong></h3>
+                <img src="images/json.png" alt="" class="img-fluid" width="80%">
+                <img src="images/afterjson1.png" alt="" class="img-fluid" width="80%">
+                <p>• Click 3 dot menu and open manage Api in google cloud console.</p>
+                <img src="images/afterjson2.png" alt="" class="img-fluid" width="80%">
+                <p>• Click Manage Api in google cloud console</p>
+                <img src="images/afterjson3.png" alt="" class="img-fluid" width="80%">
+                <img src="images/afterjson4.png" alt="" class="img-fluid" width="80%">
+                <img src="images/afterjson5.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section>
+                <h2>Driver Application Configuration Details</h2>
+                <hr>
+            </section>
+            <section id="driverappInfo">
+                <h2>Basic App Information</h2>
+                <hr>
+                <p><strong>Android Studio Version </strong>- Android Studio Electric Eel | 2022.1.1 Patch 1</p>
+                <p><strong>Gradle Version </strong>- 7.5</p>
+                <p><strong>Gradel Plugin version </strong>- 7.4.1</p>
+                <p><strong>Java Version </strong>- 11</p>
+                <p><strong>Install Android Studio </strong>- Choose guide according to your operating system.</p>
+                <p><strong>Windows/ macOS/ Linux : </strong><a
+                        href="https://developer.android.com/studio">https://developer.android.com/studio</a></p>
+                <p><strong>Set up an editor : </strong><a
+                        href="https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway2">https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway2</a>
+                </p>
+                <p><strong>Selected IDE-</strong>(Android Studio). Then follow the guide below.</p>
+            </section>
+            <section id="driverappPackage">
+                <h2>App Packages / Directories & File Uses</h2>
+                <hr>
+                <ul>
+                    <li>java
+                        <ul>
+                            <li>com.asoft.gocourier_user
+                                <ul>
+                                    <li>callback: Contains all callback classes.</li>
+                                    <li>common: Contains all common classes, which are used in this app as a whole.</li>
+                                    <li>services
+                                        <ul>
+                                            <li>data: Contains all Model classes.</li>
+                                            <li>network: Contains Api Service (contains Api end URL) classes and</li>
+                                            <li>Retrofit Client (call remote server (retrofit)) Classes.</li>
+                                            <li>repository: Contains all repository classes.</li>
+                                        </ul>
+                                    </li>
+                                    <li>view
+                                        <ul>
+                                            <li>adapter: Contains all recycler view and spinner adapter classes.</li>
+                                            <li>ui:<ul>
+                                                    <li>activity: Contains all activity classes.</li>
+                                                    <li>fragment: Contains all fragment classes.</li>
+                                                </ul>
+                                            </li>
+                                            <li>viewmodel: Contains all viewmodel classes.</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>res
+                        <ul>
+                            <li> anim: Contains all animation resource file(xml).
+                            </li>
+                            <li> animator: Contains all animation resource file(xml).
+                            </li>
+                            <li> font: Contains custom fonts.
+                            </li>
+                            <li> layout: Contains all layout resource file(xml).
+                            </li>
+                            <li>menu: Contains bottom navigation.xml menu resource file(xml) and nav-igation drawer.xml
+                                menu resource file(xml).</li>
+                            <li> Navigation: navigation_graph.xml resource file(xml).
+                            </li>
+                            <li> raw: Contains mp3 and loti animation file
+                            </li>
+                            <li> values: Contains colors.xml resource file(xml), custom_theme.xml re-source file(xml),
+                                string.xml resource file(xml) and style.xml resource file(xml).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+            <section id="driverprerequisites">
+                <h2>What are the prerequisites?</h2>
+                <hr>
+                <p><strong>Android Studio:</strong>- Any Version</p>
+                <p><strong>Gradle Version must be</strong>- 7.5</p>
+                <p><strong>Gradel Plugin version must be</strong>- 7.4.1</p>
+                <p><strong>Java Version must be</strong>- 11</p>
+                <p><strong>Minimum SDK must be</strong>- 24</p>
+            </section>
+            <section id="driverrunApp">
+                <h2>How to run Android Application in Android Studio?</h2>
+                <hr>
+                <ul>
+                    <li>Install Android Studio from <a
+                            href="https://developer.android.com/studio">https://developer.android.com/studio</a> </li>
+                    <li>Extract the scource_code.zip. You will find this inside the main zip.</li>
+                    <li>Open the project in your android studio.</li>
+                    <li>Then in your android studio terminal run</li>
+                </ul>
+            </section>
+            <section id="driverproject_structure">
+                <h2>How to Configure the App for your setup?</h2>
+                <hr>
+                <h3>Project Structure:</h3>
+                <p><strong># </strong>We made this documentation as simple as possible for better understanding. It
+                    contains few java and xml file
+                    to customize. If you are new in Android Studio follow the instruction
+                    below to open project:</p>
+                <p><strong>STEP 1:</strong>Click [Open] then Select <strong>GoCourierUser</strong> and open the project.
+                </p>
+                <img src="images/driver1.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 2:</strong>Change the application ID and package name of your own domain name (any
+                    unique name or your brand name) from build.gradle (Module:app)</p>
+                <img src="images/projectstr2.png" alt="" class="img-fluid" width="80%">
+                <ul>
+                    <li>Change package name here.
+                    </li>
+                    <li>Change namespace here.</li>
+                    <li>Change application id here.</li>
+                </ul>
+
+                <p><strong>STEP 3:</strong>Change App Name: go to res -> value ->string.xml then change app name as you
+                    want.</p>
+                <img src="images/projectstr3.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 4:</strong>Change App Costume theme: res -> value -> custom_theme.xml then change app
+                    theme as you want</p>
+                <img src="images/projectstr4.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 5:</strong>Change Style: res -> value -> style.xml file then you can change your Button
+                    style, Text view style, layout style and card style as you want.</p>
+                <img src="images/projectstr5.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 6:</strong>Change Base URL: java -> com.asoft.gocourier_driver ->common -> Constant you
+                    can change your BASE_URL.</p>
+                <img src="images/projectstr6.png" alt="" class="img-fluid" width="80%">
+                <p><strong>STEP 7:</strong>Change App Color: res -> value -> colors.xml file then you can change your
+                    app_colors as you want.</p>
+                <img src="images/projectstr7.png" alt="" class="img-fluid" width="80%">
+            </section>
+            <section id="drivermap">
+                <h2>Map Section:</h2>
+                <hr>
+                <p class="text-danger"><strong>******</strong>Change Google map api key from here<strong>******</strong>
+                </p>
+                <img src="images/drivermap.png" alt="" class="img-fluid" width="80%">
+
+            </section>
+            <section id="driverfirebase">
+                <h2>Firebase Section:</h2>
+                <hr>
+                <p>
+                    <strong>#</strong> Add Driver app in previous (GoCourierUser) firebase project:
+                </p>
+                <img src="images/driverfirebase1.png" alt="" class="img-fluid" width="80%">
+                <img src="images/driverfirebase2.png" alt="" class="img-fluid" width="80%">
+                <img src="images/driverfirebase3.png" alt="" class="img-fluid" width="80%">
+                <img src="images/driverfirebase4.png" alt="" class="img-fluid" width="80%">
+                <img src="images/driverfirebase5.png" alt="" class="img-fluid" width="80%">
+
+            </section>
+            <section id="driverjson">
+                <h2>How to set the json file in your app?</h2>
+                <hr>
+                <p><strong>**** </strong>To paste the json file follow the images below<strong>**** </strong></p>
+                <img src="images/driverjson.png" alt="" class="img-fluid" width="80%">
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="particle.js"></script>
+
+</body>
+
+</html>
